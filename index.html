@@ -22,10 +22,32 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
     <title>Pasta Digital da Família — WebApp Offline + PDF Preenchido em 1 Clique</title>
-    <script type="module" crossorigin src="/pasta-digital-da-familia/assets/index-DQwFuG1y.js"></script>
-    <link rel="stylesheet" crossorigin href="/pasta-digital-da-familia/assets/index-xoTL3vLI.css">
+
+    <!-- Meta Pixel Code -->
+    <script>
+      window.loadMetaPixel = function () {
+        if (window.fbq) return;
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('set', 'autoConfig', false, '4196226770514222');
+        fbq('init', '4196226770514222');
+        fbq('track', 'PageView');
+      };
+      if (!/\/app(\/|$)/.test(window.location.pathname)) window.loadMetaPixel();
+    </script>
+    <!-- End Meta Pixel Code -->
+    <script type="module" crossorigin src="/pasta-digital-da-familia/assets/index-hQmqJuLu.js"></script>
+    <link rel="stylesheet" crossorigin href="/pasta-digital-da-familia/assets/index-BJAbjwir.css">
   </head>
   <body class="bg-[#FCFBF8] text-[#171717] antialiased">
+    <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=4196226770514222&ev=PageView&noscript=1" /></noscript>
     <div id="root"></div>
   </body>
 </html>
