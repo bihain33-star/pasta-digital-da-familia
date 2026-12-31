@@ -1,0 +1,19 @@
+{
+  "name": "Pasta Digital da Família",
+  "short_name": "Pasta Família",
+  "description": "Organize documentos, bancos, senhas e emergências 100% offline no seu celular com geração de PDF em 1 clique.",
+  "start_url": "/pasta-digital-da-familia/app",
+  "scope": "/pasta-digital-da-familia/",
+  "display": "standalone",
+  "background_color": "#FCFBF8",
+  "theme_color": "#1C2B2D",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "/pasta-digital-da-familia/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
