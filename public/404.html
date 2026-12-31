@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pasta Digital da Família</title>
+    <script>
+      (function () {
+        var base = "/pasta-digital-da-familia/";
+        var l = window.location;
+        var rel = l.pathname.startsWith(base) ? l.pathname.slice(base.length) : l.pathname.replace(/^\/+/, "");
+        var target = base + "?__spa=" + encodeURIComponent("/" + rel + l.search + l.hash);
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

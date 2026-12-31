@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1C2B2D" />
+    <meta name="description" content="Pasta Digital da Família — WebApp 100% offline no celular com trava de PIN e gerador de PDF preenchido em 1 clique para organizar bancos, documentos, senhas e emergências." />
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var spa = params.get("__spa");
+        if (spa) {
+          var base = "/pasta-digital-da-familia";
+          var normalized = spa.startsWith("/") ? spa : "/" + spa;
+          window.history.replaceState(null, "", base + normalized);
+        }
+      })();
+    </script>
+    <link rel="manifest" href="%BASE_URL%manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet" />
+    <title>Pasta Digital da Família — WebApp Offline + PDF Preenchido em 1 Clique</title>
+  </head>
+  <body class="bg-[#FCFBF8] text-[#171717] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

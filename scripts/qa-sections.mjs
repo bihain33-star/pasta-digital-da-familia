@@ -1,0 +1,36 @@
+import { chromium } from "playwright-core";
+import { spawn } from "node:child_process";
+const PORT = 4393;
+const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort", "--bypass-lock", "--host", "127.0.0.1"], { stdio: "pipe" });
+for (let i = 0; i < 60; i++) { try { const r = await fetch("http://127.0.0.1:"+PORT); if (r.ok) break; } catch {} await new Promise(r=>setTimeout(r,200)); }
+const browser = await chromium.launch({ executablePath: "/usr/bin/google-chrome", headless: true, args: ["--no-sandbox"] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto("http://127.0.0.1:"+PORT+"/", { waitUntil: "networkidle" });
+await page.evaluate(async () => { for (let y=0; y<document.documentElement.scrollHeight; y+=400){ window.scrollTo(0,y); await new Promise(r=>setTimeout(r,60)); } });
+const text = await page.evaluate(() => document.body.innerText);
+console.log("ART", text.includes("794"), text.match(/.{0,20}794.{0,30}/)?.[0]);
+await page.getByText("Preencha no celular → 1 clique → PDF preenchido pronto").scrollIntoViewIfNeeded();
+await page.evaluate(() => window.scrollBy(0, -80));
+await page.waitForTimeout(900);
+await page.screenshot({ path: "qa/sales-magic-v2.png" });
+await page.getByText("Gaveta e papéis espalhados").scrollIntoViewIfNeeded();
+await page.evaluate(() => window.scrollBy(0, -120));
+await page.waitForTimeout(500);
+await page.screenshot({ path: "qa/sales-before-after-v2.png" });
+await page.getByText("O beneficiário do seguro de vida não depende do testamento").scrollIntoViewIfNeeded();
+await page.evaluate(() => window.scrollBy(0, -80));
+await page.waitForTimeout(400);
+await page.screenshot({ path: "qa/sales-art794-v2.png" });
+await page.getByText("Modo Cônjuge").scrollIntoViewIfNeeded();
+await page.evaluate(() => window.scrollBy(0, -160));
+await page.waitForTimeout(400);
+await page.screenshot({ path: "qa/sales-bonus-v2.png" });
+
+const m = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, deviceScaleFactor: 2 });
+await m.goto("http://127.0.0.1:"+PORT+"/", { waitUntil: "networkidle" });
+await m.evaluate(async () => { for (let y=0; y<document.documentElement.scrollHeight; y+=400){ window.scrollTo(0,y); await new Promise(r=>setTimeout(r,50)); } });
+await m.getByText("Veja por dentro — páginas reais").scrollIntoViewIfNeeded();
+await m.waitForTimeout(400);
+await m.screenshot({ path: "qa/sales-gallery-mobile-v2.png" });
+await browser.close();
+server.kill("SIGTERM");
