@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pasta-familia-v2';
+const CACHE_NAME = 'pasta-familia-v3';
 const ASSETS = ['./', './app', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
@@ -19,6 +19,7 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  if (new URL(event.request.url).origin !== self.location.origin) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const network = fetch(event.request)

@@ -1,5 +1,5 @@
-// Centralizado para troca em 1 linha quando o link real da Wiven for criado
-export const CHECKOUT_URL = "#checkout-placeholder";
+export const CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmyaxa8rz07ji01ohzwuw88zp?offer=IN5FKJO&code=direct";
+export const DOWNSELL_CHECKOUT_URL = "https://checkout.wiven.com.br/checkout/cmyaxa8rz07ji01ohzwuw88zp?offer=FV3RCFE&code=direct";
 
 export const PRODUCT_NAME = "Pasta Digital da Família";
 export const PRICE_CURRENT = "R$ 47,00";
